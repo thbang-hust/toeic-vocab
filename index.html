@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <title>Từ vựng TOEIC LC + RC</title>
 <style>
-:root{--bg:#eef2f6;--card:#fff;--ink:#17243d;--mute:#5a6880;--line:#d3dbe6;--lc:#0b6e75;--rc:#a8431f;--ok:#1d7443;--no:#b3261e;--c:var(--lc);color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#111927;--card:#1b2638;--ink:#e8edf5;--mute:#a3b0c5;--line:#34425a;--lc:#63c5cb;--rc:#f0a07f;--ok:#7bd09b;--no:#ff9a91;color-scheme:dark}}
+:root{--bg:#eef2f6;--card:#fff;--ink:#17243d;--mute:#5a6880;--line:#d3dbe6;--lc:#0b6e75;--rc:#a8431f;--my:#6d5600;--ok:#1d7443;--no:#b3261e;--c:var(--lc);color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#111927;--card:#1b2638;--ink:#e8edf5;--mute:#a3b0c5;--line:#34425a;--lc:#63c5cb;--rc:#f0a07f;--my:#e0c264;--ok:#7bd09b;--no:#ff9a91;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif}
 main{max-width:820px;margin:0 auto;padding:20px 16px 60px}
@@ -16,7 +16,7 @@ button,select,input{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 .main{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
-.rc{--c:var(--rc)}.lc{--c:var(--lc)}
+.rc{--c:var(--rc)}.lc{--c:var(--lc)}.my{--c:var(--my)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .today{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
 .today b{font-size:1.25rem;display:block}.mute{color:var(--mute);font-size:.92rem}
@@ -4412,26 +4412,30 @@ window.IPA={"carry": "ˈkæri",
 "liability": "ˌlaɪəˈbɪləti",
 "caterer": "ˈkeɪtərɚ"};
 </script>
+<script src="tu-cua-toi.js"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),app=$('#app'),KEY='toeic-vocab-v1',STEP=[1,3,7,14,30,60];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const day=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const TESTS=Object.keys(WORDS),name=t=>t.slice(0,2)+' Test '+t.slice(2),cls=t=>t.slice(0,2).toLowerCase();
+// Từ của tôi: mỗi dòng [từ, phiên âm, nghĩa Việt, nghĩa Hàn, ví dụ, nghĩa ví dụ, hình]; cứ 80 từ thành một nhóm
+const MINE=[];for(const w of window.MY||[])if(!MINE.some(x=>x[0]===w[0]))MINE.push(w);
+MINE.forEach((w,i)=>{const t='MY'+((i/80|0)+1);(WORDS[t]=WORDS[t]||[]).push([w[0],w[3]||'',w[2]]);if(w[1])IPA[w[0]]=IPA[w[0]]||w[1];if(w[4])EX[t+':'+w[0]]=[w[4],w[5]||'',w[6]||'']});
+const TESTS=Object.keys(WORDS),isMy=t=>t.startsWith('MY'),name=t=>isMy(t)?'Từ của tôi'+(MINE.length>80?' '+t.slice(2):''):t.slice(0,2)+' Test '+t.slice(2),cls=t=>t.slice(0,2).toLowerCase();
 const fresh=()=>({cards:{},limit:15,lang:'both',start:'LC1',newDay:0,newDone:0});
 let S=fresh();
 function clean(o){const r=fresh();if(!o||typeof o!=='object'||typeof o.cards!=='object'||!o.cards)throw 0;
- for(const[k,v]of Object.entries(o.cards))if(BY.has(k)&&Array.isArray(v)&&Number.isInteger(v[0])&&v[0]>=0&&v[0]<STEP.length&&Number.isInteger(v[1]))r.cards[k]=[v[0],v[1]];
+ for(const[k,v]of Object.entries(o.cards))if(Array.isArray(v)&&Number.isInteger(v[0])&&v[0]>=0&&v[0]<STEP.length&&Number.isInteger(v[1]))r.cards[k]=[v[0],v[1]];
  if([5,10,15,20,30].includes(o.limit))r.limit=o.limit;if(['both','vi','ko'].includes(o.lang))r.lang=o.lang;if(TESTS.includes(o.start))r.start=o.start;
  if(Number.isInteger(o.newDay))r.newDay=o.newDay;if(Number.isInteger(o.newDone))r.newDone=o.newDone;return r}
 // Từ trùng giữa các test được gộp thành một thẻ khi ôn hằng ngày
 const BY=new Map();
-for(const t of TESTS)for(const[en,ko,vi]of WORDS[t]){const e=BY.get(en)||{en,m:[],t};if(!e.m.some(x=>x[0]===ko||x[1]===vi))e.m.push([ko,vi,t]);BY.set(en,e)}
+for(const t of TESTS)for(const[en,ko,vi]of WORDS[t]){const e=BY.get(en)||{en,m:[],t};if(!e.m.some(x=>(ko&&x[0]===ko)||x[1]===vi))e.m.push([ko,vi,t]);BY.set(en,e)}
 try{const r=localStorage.getItem(KEY);if(r)S=clean(JSON.parse(r))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const mean=(ko,vi)=>(S.lang!=='ko'?`<span>${esc(vi)}</span>`:'')+(S.lang!=='vi'?`<span class="${S.lang==='both'?'ko':''}" lang="ko">${esc(ko)}</span>`:'');
-const plain=w=>S.lang==='ko'?w[1]:w[2];
+const mean=(ko,vi)=>!ko?`<span>${esc(vi)}</span>`:(S.lang!=='ko'?`<span>${esc(vi)}</span>`:'')+(S.lang!=='vi'?`<span class="${S.lang==='both'?'ko':''}" lang="ko">${esc(ko)}</span>`:'');
+const plain=w=>S.lang==='ko'&&w[1]?w[1]:w[2];
 // Ví dụ: ưu tiên câu riêng theo nghĩa của từng test
 const exs=it=>[...new Set(it.m.map(x=>EX[x[2]+':'+it.en]||EX[it.en]).filter(Boolean))];
 const mark=(en,s)=>{const p=en.length>4?en.slice(0,-1):en,m=s.toLowerCase().indexOf(p.toLowerCase());if(m<0)return esc(s);let e=m+p.length;while(e<s.length&&/[\p{L}]/u.test(s[e]))e++;return esc(s.slice(0,m))+'<b>'+esc(s.slice(m,e))+'</b>'+esc(s.slice(e))};
@@ -4442,15 +4446,15 @@ function say(t){if(!('speechSynthesis'in window))return;speechSynthesis.cancel()
 let keys=null;
 document.addEventListener('keydown',e=>{if(keys&&!/INPUT|SELECT/.test(e.target.tagName)&&!e.ctrlKey&&!e.metaKey&&!e.altKey)keys(e)});
 app.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();say(b.dataset.say);return}const h=e.target.closest('.hid');if(h)h.classList.remove('hid')});
-const due=()=>Object.keys(S.cards).filter(k=>S.cards[k][1]<=day());
+const due=()=>Object.keys(S.cards).filter(k=>BY.has(k)&&S.cards[k][1]<=day());
 function news(){const left=Math.max(0,S.limit-(S.newDay===day()?S.newDone:0)),i=TESTS.indexOf(S.start),r=new Set();
- for(const t of[...TESTS.slice(i),...TESTS.slice(0,i)])for(const[en]of WORDS[t]){if(r.size>=left)return[...r];if(!S.cards[en])r.add(en)}return[...r]}
-function home(){keys=null;const d=due().length,n=news().length,L=Object.keys(S.cards).length;
- const box=p=>`<section class="${p.toLowerCase()}"><h2>${p==='LC'?'LC: phần nghe':'RC: phần đọc'}</h2><div class="grid">${TESTS.filter(t=>t.startsWith(p)).map(t=>{const k=WORDS[t].filter(w=>S.cards[w[0]]).length;return`<button class="t" data-t="${t}">Test ${t.slice(2)}<small>${k}/80 đã học</small><div class="bar"><i style="width:${k/.8}%"></i></div></button>`}).join('')}</div></section>`;
+ for(const t of[...TESTS.filter(isMy),...[...TESTS.slice(i),...TESTS.slice(0,i)].filter(t=>!isMy(t))])for(const[en]of WORDS[t]){if(r.size>=left)return[...r];if(!S.cards[en])r.add(en)}return[...r]}
+function home(){keys=null;const d=due().length,n=news().length,L=Object.keys(S.cards).filter(k=>BY.has(k)).length;
+ const box=p=>`<section class="${p.toLowerCase()}"><h2>${{LC:'LC: phần nghe',RC:'RC: phần đọc',MY:'Từ của tôi'}[p]}</h2><div class="grid">${TESTS.filter(t=>t.startsWith(p)).map(t=>{const k=WORDS[t].filter(w=>S.cards[w[0]]).length;return`<button class="t" data-t="${t}">${isMy(t)?'Nhóm':'Test'} ${t.slice(2)}<small>${k}/${WORDS[t].length} đã học</small><div class="bar"><i style="width:${k/WORDS[t].length*100}%"></i></div></button>`}).join('')}</div></section>`;
  const o=(v,l,c)=>`<option value="${v}"${v===c?' selected':''}>${l}</option>`;
- app.innerHTML=`<h1>Từ vựng TOEIC</h1><div class="panel today"><div><b>${d+n?`Hôm nay: ${d} từ ôn, ${n} từ mới`:'Hôm nay xong rồi'}</b><span class="mute">Đã học ${L}/${BY.size} từ (đã gộp từ trùng)</span></div>${d+n?'<button class="main" id="go">Bắt đầu học</button>':''}</div>${box('LC')}${box('RC')}
+ app.innerHTML=`<h1>Từ vựng TOEIC</h1><div class="panel today"><div><b>${d+n?`Hôm nay: ${d} từ ôn, ${n} từ mới`:'Hôm nay xong rồi'}</b><span class="mute">Đã học ${L}/${BY.size} từ (đã gộp từ trùng)</span></div>${d+n?'<button class="main" id="go">Bắt đầu học</button>':''}</div>${box('LC')}${box('RC')}${MINE.length?box('MY'):'<section class="my"><h2>Từ của tôi</h2><div class="panel mute">Chưa có từ nào. Nhắn từ bạn muốn học cho Claude trong chat, từ sẽ hiện ở đây.</div></section>'}
  <h2>Cài đặt</h2><div class="panel set"><label>Từ mới mỗi ngày<select id="lim">${[5,10,15,20,30].map(x=>o(x,x,S.limit)).join('')}</select></label>
- <label>Lấy từ mới bắt đầu từ<select id="st">${TESTS.map(t=>o(t,name(t),S.start)).join('')}</select></label>
+ <label>Lấy từ mới bắt đầu từ<select id="st">${TESTS.filter(t=>!isMy(t)).map(t=>o(t,name(t),S.start)).join('')}</select></label>
  <label>Hiện nghĩa<select id="lang">${o('both','Việt + Hàn',S.lang)}${o('vi','Tiếng Việt',S.lang)}${o('ko','Tiếng Hàn',S.lang)}</select></label>
  <div class="row"><button id="ex">Tải tiến độ về máy</button><button id="im">Nạp tiến độ</button><input type="file" id="f" accept=".json" hidden></div><span class="mute" id="msg" role="status">Tiến độ lưu trên trình duyệt này. Muốn học tiếp ở máy khác thì tải về rồi nạp vào máy đó.</span></div>`;
  if($('#go'))$('#go').onclick=daily;
@@ -4465,7 +4469,7 @@ function finish(el,title,text,again){keys=null;el.innerHTML=`<div class="panel b
 // Thẻ: grade(item, nhớ?, đã sai trong lượt này?)
 function deck(el,items,grade,end){let q=[...items],wrong=new Set(),total=items.length,done=0;
  const next=()=>{if(!q.length)return end(wrong.size);const it=q[0];let open=false;
-  el.innerHTML=`<p class="mute">${done}/${total} thẻ</p><div class="panel big ${cls(it.t)}" id="card"><div class="en" lang="en">${esc(it.en)}</div><div class="ipa">/${esc(IPA[it.en])}/</div>${sayBtn(it.en)}<div class="mean" id="m" aria-live="polite"></div></div><div class="act" id="a"><button class="main" id="flip" style="grid-column:1/-1">Xem nghĩa</button></div>`;
+  el.innerHTML=`<p class="mute">${done}/${total} thẻ</p><div class="panel big ${cls(it.t)}" id="card"><div class="en" lang="en">${esc(it.en)}</div><div class="ipa">/${esc(IPA[it.en]||'')}/</div>${sayBtn(it.en)}<div class="mean" id="m" aria-live="polite"></div></div><div class="act" id="a"><button class="main" id="flip" style="grid-column:1/-1">Xem nghĩa</button></div>`;
   const flip=()=>{if(open)return;open=true;$('#m').innerHTML=exHtml(it);$('#a').innerHTML='<button class="bad" id="no">Quên</button><button class="good" id="yes">Nhớ</button>';$('#no').onclick=()=>rate(false);$('#yes').onclick=()=>rate(true)};
   const rate=ok=>{grade(it,ok,wrong.has(it.en));q.shift();if(ok)done++;else{wrong.add(it.en);q.splice(Math.min(4,q.length),0,it)}next()};
   $('#flip').onclick=flip;$('#card').onclick=e=>{if(!e.target.closest('.say'))flip()};
@@ -4480,11 +4484,11 @@ function test(t,mode){keys=null;app.innerHTML=`<div class="${cls(t)}">${head(nam
  bindBack();app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>test(t,b.dataset.m));({list,card,quiz,type})[mode](t,$('#b'))}
 function list(t,el,hide=''){el.innerHTML=`<div class="row"><button id="he" aria-pressed="${hide==='en'}">${hide==='en'?'Hiện từ':'Che từ'}</button><button id="hm" aria-pressed="${hide==='m'}">${hide==='m'?'Hiện nghĩa':'Che nghĩa'}</button><span class="mute">Bấm vào ô bị che để xem.</span></div>${WORDS[t].map((w,i)=>`<div class="w"><span class="n">${i+1}</span><b lang="en" class="${hide==='en'?'hid':''}">${esc(w[0])}</b><div class="${hide==='m'?'hid':''}">${mean(w[1],w[2])}</div>${sayBtn(w[0])}</div>`).join('')}`;
  $('#he').onclick=()=>list(t,el,hide==='en'?'':'en');$('#hm').onclick=()=>list(t,el,hide==='m'?'':'m')}
-function card(t,el){deck(el,shuffle(WORDS[t]).map(w=>({en:w[0],m:[[w[1],w[2],t]],t})),(it,ok)=>{if(!ok)miss(it.en)},n=>finish(el,'Hết 80 thẻ',n?`Bạn quên ${n} từ. Các từ này đã được đưa vào lịch ôn ngày mai.`:'Bạn nhớ hết.',()=>card(t,el)))}
+function card(t,el){deck(el,shuffle(WORDS[t]).map(w=>({en:w[0],m:[[w[1],w[2],t]],t})),(it,ok)=>{if(!ok)miss(it.en)},n=>finish(el,`Hết ${WORDS[t].length} thẻ`,n?`Bạn quên ${n} từ. Các từ này đã được đưa vào lịch ôn ngày mai.`:'Bạn nhớ hết.',()=>card(t,el)))}
 const result=(el,ok,n,again)=>finish(el,`Đúng ${ok}/${n}`,ok<n?'Các từ sai đã được đưa vào lịch ôn ngày mai.':'Đúng hết.',again);
 function quiz(t,el){const qs=shuffle(WORDS[t]).slice(0,20);let i=0,ok=0;
  const next=()=>{if(i>=qs.length)return result(el,ok,qs.length,()=>quiz(t,el));const w=qs[i],used=new Set([plain(w)]),op=[w];
-  for(const x of shuffle(WORDS[t])){if(op.length>3)break;if(!used.has(plain(x))){used.add(plain(x));op.push(x)}}
+  for(const x of[...shuffle(WORDS[t]),...(isMy(t)?shuffle(WORDS.LC1):[])]){if(op.length>3)break;if(!used.has(plain(x))){used.add(plain(x));op.push(x)}}
   const os=shuffle(op);el.innerHTML=`<p class="mute">Câu ${i+1}/${qs.length}</p><div class="panel big" style="min-height:170px"><div class="en" lang="en">${esc(w[0])}</div>${sayBtn(w[0])}</div><div class="opts">${os.map((x,j)=>`<button data-j="${j}">${j+1}. ${esc(plain(x))}</button>`).join('')}</div><div id="n"></div>`;
   let done=false;const bs=[...el.querySelectorAll('[data-j]')];
   const pick=j=>{if(done||!os[j])return;done=true;const r=os[j]===w;if(r)ok++;else{miss(w[0]);bs[j].classList.add('bad')}bs[os.indexOf(w)].classList.add('good');i++;$('#n').innerHTML='<div class="act"><button class="main" id="nx" style="grid-column:1/-1">Tiếp</button></div>';$('#nx').onclick=next;$('#nx').focus()};
