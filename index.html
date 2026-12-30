@@ -35,8 +35,7 @@ select,input{min-height:44px;padding:6px 10px;border:1px solid var(--line);borde
 .ko{display:block;color:var(--mute);font-size:.92rem}
 .big{min-height:270px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;border-top:5px solid var(--c)}
 .big .en{font-size:clamp(1.7rem,8vw,2.7rem);font-weight:700;line-height:1.15;overflow-wrap:anywhere}.big .mean,.big .ipa{font-size:1.2rem}.big .ipa{margin-top:-6px;color:var(--mute);overflow-wrap:anywhere}
-.big .mean{width:100%}.pic{font-size:3.6rem;line-height:1.2;margin-bottom:6px}
-.gg{display:inline-block;font-size:.92rem;color:var(--c);padding:8px 12px;margin-bottom:4px}.gg:focus-visible{outline:3px solid var(--c);border-radius:8px}
+.big .mean{width:100%}
 .ex{display:flex;gap:10px;align-items:center;justify-content:space-between;text-align:left;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:1.05rem}.ex p{margin:0}.ex b{color:var(--c)}.ex .say{flex:none}
 .act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.act button{min-height:52px}
 .opts{display:grid;gap:10px;margin-top:12px}.opts button{text-align:left}
@@ -4440,7 +4439,7 @@ const plain=w=>S.lang==='ko'&&w[1]?w[1]:w[2];
 // Ví dụ: ưu tiên câu riêng theo nghĩa của từng test
 const exs=it=>[...new Set(it.m.map(x=>EX[x[2]+':'+it.en]||EX[it.en]).filter(Boolean))];
 const mark=(en,s)=>{const p=en.length>4?en.slice(0,-1):en,m=s.toLowerCase().indexOf(p.toLowerCase());if(m<0)return esc(s);let e=m+p.length;while(e<s.length&&/[\p{L}]/u.test(s[e]))e++;return esc(s.slice(0,m))+'<b>'+esc(s.slice(m,e))+'</b>'+esc(s.slice(e))};
-const exHtml=it=>{const L=exs(it),pic=[...new Set(L.map(x=>x[2]).filter(Boolean))].join(' ');return(pic?`<div class="pic" aria-hidden="true">${pic}</div>`:'')+`<a class="gg" href="https://www.google.com/search?udm=2&q=${encodeURIComponent(it.en)}" target="_blank" rel="noopener noreferrer">Xem ảnh trên Google</a>`+it.m.map(x=>`<div>${mean(...x)}</div>`).join('')+L.map(x=>`<div class="ex"><div><p lang="en">${mark(it.en,x[0])}</p><p class="mute">${esc(x[1])}</p></div>${sayBtn(x[0])}</div>`).join('')};
+const exHtml=it=>{const L=exs(it);return it.m.map(x=>`<div>${mean(...x)}</div>`).join('')+L.map(x=>`<div class="ex"><div><p lang="en">${mark(it.en,x[0])}</p><p class="mute">${esc(x[1])}</p></div>${sayBtn(x[0])}</div>`).join('')};
 const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg>';
 const sayBtn=en=>`<button class="say" data-say="${esc(en)}" aria-label="Nghe ${esc(en)}">${icon}</button>`;
 function say(t){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}
